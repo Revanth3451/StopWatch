@@ -1,0 +1,268 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #8b8ad8;
+    transition: 0.4s;
+    overflow: hidden;
+}
+
+body.dark-mode {
+    background: #1e1e2f;
+}
+
+/* Background */
+.animated-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+}
+
+.bubble {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    animation: float 14s infinite ease-in-out;
+}
+
+@keyframes float {
+    50% { transform: translateY(-120px) translateX(60px); }
+}
+
+/* Card */
+.container {
+    position: relative;
+    z-index: 1;
+    width: 420px;
+    padding: 35px;
+    border-radius: 28px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(20px);
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+h1 {
+    color: white;
+    letter-spacing: 2px;
+}
+
+.dark-mode-toggle {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    background: rgba(255,255,255,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Analog Clock */
+.analog-clock {
+    width: 150px;
+    height: 150px;
+    margin: 20px auto;
+    border-radius: 50%;
+    position: relative;
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(12px);
+}
+
+body.dark-mode .analog-clock {
+    background: rgba(0,0,0,0.35);
+}
+
+.num {
+    position: absolute;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    transform: translate(-50%, -50%);
+}
+
+body.dark-mode .num {
+    color: #feca57;
+}
+
+
+.n12 { top: 8%; left: 50%; }
+.n1  { top: 18%; left: 72%; }
+.n2  { top: 34%; left: 86%; }
+.n3  { top: 50%; left: 92%; }
+.n4  { top: 66%; left: 86%; }
+.n5  { top: 82%; left: 72%; }
+.n6  { top: 92%; left: 50%; }
+.n7  { top: 82%; left: 28%; }
+.n8  { top: 66%; left: 14%; }
+.n9  { top: 50%; left: 8%; }
+.n10 { top: 34%; left: 14%; }
+.n11 { top: 18%; left: 28%; }
+
+
+.hand {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform-origin: left center;
+    transform: rotate(-90deg);
+}
+
+.hour {
+    width: 32%;
+    height: 4px;
+    background: white;
+}
+
+.minute {
+    width: 42%;
+    height: 3px;
+    background: #dff9fb;
+}
+
+.second {
+    width: 48%;
+    height: 2px;
+    background: #ff4d6d;
+}
+
+body.dark-mode .hour { background: #feca57; }
+body.dark-mode .minute { background: #48dbfb; }
+body.dark-mode .second { background: #ff6b6b; }
+
+.center-dot {
+    width: 10px;
+    height: 10px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+body.dark-mode .center-dot {
+    background: #feca57;
+}
+
+
+/* Display */
+.display-container {
+    margin: 28px 0;
+    padding: 30px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.18);
+}
+
+.time-display {
+    font-size: 50px;
+    text-align: center;
+    color: white;
+}
+
+.milliseconds {
+    font-size: 26px;
+    opacity: 0.7;
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    justify-content: space-between;
+}
+
+.control-btn {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.control-btn svg {
+    width: 26px;
+    fill: white;
+}
+
+.start { background: #6c6ae2; }
+.pause { background: #ff6a8a; }
+.lap { background: #46e6a5; }
+.reset { background: #4ccfff; }
+
+.control-btn.disabled,
+.control-btn:disabled {
+    opacity: 0.35;
+    pointer-events: none;
+    filter: grayscale(100%);
+}
+
+
+.tooltip {
+    position: absolute;
+    bottom: -42px;
+    background: black;
+    color: white;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.control-btn:hover .tooltip {
+    opacity: 1;
+}
+
+/* Laps */
+.laps-container {
+    margin-top: 28px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.lap-item {
+    background: rgba(255,255,255,0.2);
+    color: white;
+    padding: 10px 14px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.delete-lap {
+    background: transparent;
+    border: none;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.delete-lap:hover {
+    color: #ff4d4d;
+    transform: scale(1.1);
+}
+
+.no-laps {
+    text-align: center;
+    color: rgba(255,255,255,0.7);
+}
